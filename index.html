@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MerryCraft — AI Christmas Greeting Studio</title>
+  <style>
+    :root {
+      --bg: #0c1914;
+      --panel: #13261f;
+      --panel-soft: #1a332a;
+      --card-bg: #fffaf0;
+      --card-ink: #1f2937;
+      --text: #f8fafc;
+      --muted: #b7c9c0;
+      --red: #b91c1c;
+      --red-hover: #991b1b;
+      --gold: #d97706;
+      --green: #15803d;
+      --border: #284b3e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #173529 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100dvh;
+      padding: 1.25rem;
+      line-height: 1.5;
+    }
+
+    .shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.2rem;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    label {
+      display: grid;
+      gap: 0.3rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-soft);
+      color: var(--text);
+      font: inherit;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 88px;
+    }
+
+    .row {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--red);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 0.65rem 1rem;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--red-hover);
+    }
+
+    .btn.alt {
+      background: var(--green);
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .greeting-card {
+      background: var(--card-bg);
+      color: var(--card-ink);
+      border-radius: 18px;
+      padding: 2rem 1.6rem;
+      border: 4px solid var(--gold);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      display: grid;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .greeting-card.pine {
+      background: #f0fdf4;
+      border-color: #15803d;
+    }
+
+    .greeting-card.midnight {
+      background: #0f172a;
+      color: #f8fafc;
+      border-color: #f59e0b;
+    }
+
+    .badge {
+      justify-self: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .greeting-card.midnight .badge {
+      color: #fbbf24;
+    }
+
+    .card-to {
+      font-size: 1.55rem;
+      font-family: Georgia, serif;
+      font-weight: 700;
+    }
+
+    .card-body {
+      font-family: Georgia, serif;
+      font-size: 1.08rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+
+    .card-from {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-top: 0.25rem;
+    }
+
+    .chat-box {
+      background: var(--panel-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      height: 230px;
+      overflow-y: auto;
+      padding: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .bubble {
+      max-width: 86%;
+      padding: 0.55rem 0.8rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+    }
+
+    .bubble.user {
+      align-self: flex-end;
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .bubble.agent {
+      align-self: flex-start;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .status {
+      font-size: 0.82rem;
+      color: var(--muted);
+      min-height: 1.1rem;
+    }
+
+    details summary {
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    details .inner {
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 0.7rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div>
+        <h1>MerryCraft — Christmas Greetings &amp; Live AI Agent</h1>
+        <p>Type your name to make a card for everyone or personalize one for a friend.</p>
+      </div>
+      <span class="status" id="agent-mode">Agent ready</span>
+    </header>
+
+    <div class="layout">
+      <section class="panel">
+        <label>
+          Your name (sender)
+          <input id="sender-input" type="text" maxlength="40" placeholder="Type your name..." />
+        </label>
+
+        <label>
+          Send to (leave blank for Everyone)
+          <input id="recipient-input" type="text" maxlength="40" placeholder="Everyone, or a friend's name" />
+        </label>
+
+        <div class="row">
+          <label style="flex: 1;">
+            Tone
+            <select id="tone-select">
+              <option value="warm">Warm &amp; heartfelt</option>
+              <option value="funny">Playful &amp; funny</option>
+              <option value="short">Short &amp; crisp</option>
+              <option value="poetic">Poetic</option>
+            </select>
+          </label>
+          <label style="flex: 1;">
+            Card style
+            <select id="theme-select">
+              <option value="cream">Ivory &amp; Gold</option>
+              <option value="pine">Pine &amp; Snow</option>
+              <option value="midnight">Midnight Gold</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Greeting wording (edit freely or let the AI agent rewrite it)
+          <textarea id="message-input"></textarea>
+        </label>
+
+        <div class="row">
+          <button class="btn" id="generate-btn" type="button">Write Greeting</button>
+          <button class="btn alt" id="share-btn" type="button">Copy Share Link</button>
+        </div>
+        <div class="status" id="share-status" aria-live="polite"></div>
+
+        <details>
+          <summary>AI Agent Settings (Local Ollama — no token limits)</summary>
+          <div class="inner">
+            <label>
+              Ollama Chat API URL
+              <input id="endpoint-input" type="text" value="http://localhost:11434/api/chat" />
+            </label>
+            <label>
+              Model name
+              <input id="model-input" type="text" value="qwen3:8b" />
+            </label>
+          </div>
+        </details>
+      </section>
+
+      <section style="display: grid; gap: 1.25rem;">
+        <article class="greeting-card" id="preview-card">
+          <div class="badge">Merry Christmas 2026</div>
+          <div class="card-to" id="card-to">To Everyone,</div>
+          <div class="card-body" id="card-body"></div>
+          <div class="card-from" id="card-from">With warmth, A Friend</div>
+        </article>
+
+        <div class="panel">
+          <strong style="font-size: 0.95rem;">Live AI Greeting Agent</strong>
+          <div class="chat-box" id="chat-box"></div>
+          <form class="row" id="chat-form" style="flex-wrap: nowrap;">
+            <input id="chat-input" type="text" placeholder="Ask to tweak wording, add a joke, or translate..." autocomplete="off" />
+            <button class="btn" type="submit">Send</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const senderInput = document.getElementById("sender-input");
+    const recipientInput = document.getElementById("recipient-input");
+    const toneSelect = document.getElementById("tone-select");
+    const themeSelect = document.getElementById("theme-select");
+    const messageInput = document.getElementById("message-input");
+    const generateBtn = document.getElementById("generate-btn");
+    const shareBtn = document.getElementById("share-btn");
+    const shareStatus = document.getElementById("share-status");
+    const endpointInput = document.getElementById("endpoint-input");
+    const modelInput = document.getElementById("model-input");
+    const agentMode = document.getElementById("agent-mode");
+    const previewCard = document.getElementById("preview-card");
+    const cardTo = document.getElementById("card-to");
+    const cardBody = document.getElementById("card-body");
+    const cardFrom = document.getElementById("card-from");
+    const chatBox = document.getElementById("chat-box");
+    const chatForm = document.getElementById("chat-form");
+    const chatInput = document.getElementById("chat-input");
+
+    const history = [];
+
+    function builtInGreeting(sender, recipient, tone) {
+      const who = recipient || "everyone";
+      const from = sender || "a friend";
+      const templates = {
+        warm: `Wishing ${who} a joyful Christmas filled with calm evenings, shared laughter, and bright days ahead in the new year.`,
+        funny: `Merry Christmas to ${who}! May your cake stay rich, your fairy lights untangle on the first try, and your battery last past midnight.`,
+        short: `Merry Christmas, ${who}! Wishing you peace, good health, and a wonderful year ahead.`,
