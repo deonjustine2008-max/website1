@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Wishes 2026</title>
+  <style>
+    :root {
+      --bg: #0c1914;
+      --panel: #13261f;
+      --soft: #1b362c;
+      --text: #f8fafc;
+      --muted: #b7c9c0;
+      --gold: #d97706;
+      --red: #b91c1c;
+      --green: #15803d;
+      --border: #284b3e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #18372b 0%, var(--bg) 68%);
+      color: var(--text);
+      min-height: 100dvh;
+      padding: 1rem;
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      gap: 1rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 1.3rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    .view {
+      display: none;
+      gap: 1rem;
+    }
+
+    .view.active {
+      display: grid;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.15rem;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+      align-items: start;
+    }
+
+    label {
+      display: grid;
+      gap: 0.3rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .row {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0.6rem 0.95rem;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn.green {
+      background: var(--green);
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .card {
+      background: #fffaf0;
+      color: #1f2937;
+      border: 4px solid var(--gold);
+      border-radius: 16px;
+      padding: 1.75rem 1.4rem;
+      text-align: center;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .card h2 {
+      font-family: Georgia, serif;
+      font-size: 1.45rem;
+    }
+
+    .card p {
+      font-family: Georgia, serif;
+      font-size: 1.05rem;
+      white-space: pre-wrap;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .photo-tile {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: grid;
+    }
+
+    .photo-tile img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-tile span {
+      padding: 0.55rem 0.7rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .track-list {
+      max-height: 360px;
+      overflow-y: auto;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .track {
+      text-align: left;
+      width: 100%;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.6rem 0.8rem;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .track.active {
+      border-color: var(--gold);
+      background: #224436;
+    }
+
+    .messages {
+      height: 260px;
+      overflow-y: auto;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .bubble {
+      max-width: 82%;
+      padding: 0.55rem 0.8rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+    }
+
+    .bubble.me {
+      background: var(--red);
+      border-color: var(--red);
+      align-self: flex-end;
+    }
+
+    .muted {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Christmas Wishes 2026</h1>
+      <nav class="tabs" aria-label="Sections">
+        <button class="tab active" data-tab="card-view" type="button">Greeting</button>
+        <button class="tab" data-tab="photos-view" type="button">Photos</button>
+        <button class="tab" data-tab="music-view" type="button">35 Songs</button>
+        <button class="tab" data-tab="chat-view" type="button">Messages</button>
+      </nav>
+    </header>
+
+    <section class="view active" id="card-view">
+      <div class="grid-2">
+        <div class="panel">
+          <label>Your name <input id="from-input" placeholder="Your name" /></label>
+          <label>For <input id="to-input" placeholder="Everyone, or her name" /></label>
+          <label>Greeting wording <textarea id="msg-input"></textarea></label>
+          <div class="row">
+            <button class="btn" id="ai-rewrite-btn" type="button">AI Rewrite</button>
+            <button class="btn green" id="copy-link-btn" type="button">Copy Share Link</button>
+          </div>
+          <span class="muted" id="link-status">Local Ollama optional (http://localhost:11434); built-in fallback active offline.</span>
+        </div>
+
+        <article class="card">
+          <small style="color:#b91c1c;font-weight:700;letter-spacing:.08em;">MERRY CHRISTMAS 2026</small>
+          <h2 id="preview-to">To Everyone,</h2>
+          <p id="preview-msg"></p>
+          <strong id="preview-from">— A Friend</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="photos-view">
+      <div class="panel">
+        <p class="muted">Drop images into <code>assets/photos/</code> or test instantly with the local file picker below (previewed in browser).</p>
+        <input id="photo-picker" type="file" accept="image/*" multiple />
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+
+    <section class="view" id="music-view">
+      <div class="grid-2">
+        <div class="panel">
+          <strong id="now-title">Select a track</strong>
+          <span class="muted" id="now-artist">35-song personal playlist</span>
+          <p id="now-note" class="muted"></p>
+          <audio id="audio" controls style="width:100%;"></audio>
+          <div class="row">
+            <button class="btn ghost" id="prev-btn" type="button">Previous</button>
+            <button class="btn" id="next-btn" type="button">Next</button>
+            <button class="btn ghost" id="shuffle-btn" type="button">Shuffle</button>
+            <a class="btn green" id="external-link" target="_blank" rel="noopener" style="display:none;">Open Track</a>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="track-list" id="track-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="chat-view">
+      <div class="panel">
+        <p class="muted">Messages save locally in this browser until we connect your free Firebase/Supabase project and Google email alert rule.</p>
+        <div class="messages" id="messages"></div>
+        <form class="row" id="msg-form" style="flex-wrap:nowrap;">
+          <input id="chat-text" placeholder="Leave a Christmas note..." autocomplete="off" />
+          <button class="btn" type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <script src="songs.js"></script>
+  <script>
+    const PHOTOS = [
+      { src: "assets/photos/photo-01.jpg", caption: "Favorite memory #1" },
+      { src: "assets/photos/photo-02.jpg", caption: "Favorite memory #2" },
+    ];
+
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab, .view").forEach((el) => el.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    const fromInput = document.getElementById("from-input");
+    const toInput = document.getElementById("to-input");
+    const msgInput = document.getElementById("msg-input");
+    const previewTo = document.getElementById("preview-to");
+    const previewMsg = document.getElementById("preview-msg");
+    const previewFrom = document.getElementById("preview-from");
+    const linkStatus = document.getElementById("link-status");
+
+    function defaultWording(to) {
+      return `Wishing ${to || "everyone"} a warm, peaceful Christmas filled with laughter, good music, and bright days throughout 2027.`;
+    }
+
+    function syncCard() {
+      const from = fromInput.value.trim() || "A Friend";
+      const to = toInput.value.trim() || "Everyone";
+      previewTo.textContent = `To ${to},`;
